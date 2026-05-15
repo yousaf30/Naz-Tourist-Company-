@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Explore Kotli</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-['Outfit'] bg-slate-100 text-slate-800 h-screen flex overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-900 text-white flex flex-col h-full shrink-0">
+        <div class="p-6 flex items-center gap-3 border-b border-slate-800">
+            <i data-lucide="shield-check" class="text-emerald-500 w-8 h-8"></i>
+            <span class="font-bold text-xl tracking-wide">Admin Panel</span>
+        </div>
+        <nav class="flex-1 p-4 space-y-2">
+            <button id="nav-tourists" class="w-full flex items-center gap-3 px-4 py-3 bg-emerald-500/20 text-emerald-400 rounded-xl transition-colors">
+                <i data-lucide="users" class="w-5 h-5"></i> Registrations
+            </button>
+            <button id="nav-contacts" class="w-full flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-slate-200 rounded-xl transition-colors">
+                <i data-lucide="message-square" class="w-5 h-5"></i> Messages
+            </button>
+        </nav>
+        <div class="p-4 border-t border-slate-800">
+            <a href="./index.html" class="w-full flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-slate-200 rounded-xl transition-colors">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i> Back to Site
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden">
+        <header class="bg-white shadow-sm border-b border-slate-200 p-6 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-slate-800" id="page-title">Tourist Registrations</h1>
+            <div class="flex items-center gap-2 text-sm text-slate-500">
+                <i data-lucide="circle-dot" class="w-4 h-4 text-emerald-500"></i> Live Database Connection
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-auto p-6 bg-slate-50">
+            <!-- Loading Indicator -->
+            <div id="loading" class="hidden flex justify-center items-center py-20">
+                <i data-lucide="loader-2" class="w-8 h-8 animate-spin text-emerald-500"></i>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error-message" class="hidden bg-red-100 text-red-700 p-4 rounded-lg mb-6 flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                <span id="error-text">Failed to fetch data. Ensure backend is running.</span>
+            </div>
+
+            <!-- Tourists Table Container -->
+            <div id="tourists-container" class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-sm uppercase tracking-wider">
+                                <th class="p-4 font-semibold">Name</th>
+                                <th class="p-4 font-semibold">Contact</th>
+                                <th class="p-4 font-semibold">Country</th>
+                                <th class="p-4 font-semibold">Visit Date</th>
+                                <th class="p-4 font-semibold text-center">Visitors</th>
+                                <th class="p-4 font-semibold">Registered At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tourists-table-body" class="divide-y divide-slate-100">
+                            <!-- JS populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Contacts Table Container -->
+            <div id="contacts-container" class="hidden bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-sm uppercase tracking-wider">
+                                <th class="p-4 font-semibold w-1/4">Name / Email</th>
+                                <th class="p-4 font-semibold w-1/2">Message</th>
+                                <th class="p-4 font-semibold w-1/4">Received At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contacts-table-body" class="divide-y divide-slate-100">
+                            <!-- JS populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="./js/admin.js"></script>
+</body>
+</html>
